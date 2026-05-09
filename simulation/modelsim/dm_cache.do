@@ -19,9 +19,6 @@ add wave -noupdate /dm_cache_test/DUT/writeback
 add wave -noupdate -radix hexadecimal /dm_cache_test/DUT/tag_mem
 add wave -noupdate /dm_cache_test/DUT/valid
 add wave -noupdate /dm_cache_test/DUT/dirty
-add wave -noupdate /dm_cache_test/DUT/fetch_state
-add wave -noupdate /dm_cache_test/DUT/write_state
-add wave -noupdate /dm_cache_test/DUT/prefetch_state
 add wave -noupdate -radix hexadecimal /dm_cache_test/DUT/mm_addr
 add wave -noupdate -radix hexadecimal /dm_cache_test/DUT/mm_data
 add wave -noupdate -radix hexadecimal /dm_cache_test/DUT/cm_in
@@ -33,10 +30,10 @@ add wave -noupdate /dm_cache_test/DUT/cm_wr
 add wave -noupdate -radix hexadecimal /dm_cache_test/DUT/tag
 add wave -noupdate -radix hexadecimal /dm_cache_test/DUT/evict_tag
 add wave -noupdate -radix unsigned /dm_cache_test/DUT/group
-add wave -noupdate -radix unsigned /dm_cache_test/DUT/prefetch_group
-add wave -noupdate /dm_cache_test/DUT/replace_way
-add wave -noupdate /dm_cache_test/DUT/selected_way
-add wave -noupdate /dm_cache_test/DUT/prefetch_way
+add wave -noupdate -radix unsigned /dm_cache_test/DUT/pf_group
+add wave -noupdate /dm_cache_test/DUT/lru_way
+add wave -noupdate /dm_cache_test/DUT/evict_way
+add wave -noupdate /dm_cache_test/DUT/pf_way
 add wave -noupdate /dm_cache_test/DUT/way_hit
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {12101271 ps} 0}
@@ -55,4 +52,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {7911955 ps} {8366660 ps}
+WaveRestoreZoom {33028031 ps} {33482736 ps}

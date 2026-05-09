@@ -32,7 +32,12 @@ reg [1:0] group;
 reg [3:0] word;
 reg [15:0] addr_a, addr_b, addr_c, addr_d;
 wire [255:0] state_msg;
-reg [2047:0] wave_msg;
+reg [2047:0] wave_msg;  // Only completely accurate for first iteration
+
+assign state_msg = (DUT.state == 2'b01) ? "FETCHING"  :
+                   (DUT.state == 2'b10) ? "WRITEBACK" :
+                   (DUT.state == 2'b11) ? "PREFETCH"  :
+                   "IDLE";
 
 /*===========================================================================*\
 | DUT Instance
@@ -49,11 +54,6 @@ dm_cache#(
   .ready    (ready),
   .fetching (fetching)
 );
-
-assign state_msg = (DUT.state == 2'b00) ? "IDLE"
-                 : (DUT.state == 2'b01) ? "FETCHING"
-                 : (DUT.state == 2'b10) ? "WRITEBACK"
-                 : "PREFETCH";
 
 /*===========================================================================*\
 | Clock Generation
