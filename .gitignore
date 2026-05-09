@@ -1,3 +1,10 @@
-*.bak  # Quartus backups
-*.q*   # Quartus files
-*.rpt  # Quartus logs
+# Quartus files
+*.bak*
+*.q*
+*.rpt
+*.ver
+
+db/
+greybox_temp/
+incremental_db/
+output_files/
