@@ -14,8 +14,8 @@ module dm_cache#(
   input rst,             // Reset
   input clk,             // Clock
   input wr,              // Write-Enable
-  input  [15:0] addr,    // Address
-  input  [15:0] data_in, // Data to write
+  input [15:0] addr,     // Address
+  input [15:0] data_in,  // Data to write
   output [15:0] data,    // Data at address
   output ready,          // Whether data is valid
   output reg fetching    // Whether fetching data from main memory
@@ -189,11 +189,12 @@ always @(posedge clk) begin: Cache_Ctrl
           for(i = 0; i < 2; i = i+1) begin
             for(j = 0; j < 4; j = j+1) begin
               if((i == way_hit) && (j == group)) begin
-                decay[i][j] <= 5'b0;  // Reset decay counter
+                decay[i][j] <= 5'b0;  // Reset counter on access
               end else if(valid[i][j]) begin
                 if(decay[i][j] >= DECAY_THRESHOLD) begin
                   if(!dirty[i][j]) begin
                     valid[i][j] <= 1'b0;  // Invalidate only if clean
+                    decay[i][j] <= 5'b0;
                   end
                 end else begin
                   decay[i][j] <= decay[i][j] + 5'b1;  // Increment counter

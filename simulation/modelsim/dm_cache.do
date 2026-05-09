@@ -35,6 +35,7 @@ add wave -noupdate /dm_cache_test/DUT/lru_way
 add wave -noupdate /dm_cache_test/DUT/evict_way
 add wave -noupdate /dm_cache_test/DUT/pf_way
 add wave -noupdate /dm_cache_test/DUT/way_hit
+add wave -noupdate -radix unsigned /dm_cache_test/DUT/decay
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {12101271 ps} 0}
 quietly wave cursor active 1
@@ -52,4 +53,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {33028031 ps} {33482736 ps}
+WaveRestoreZoom {41468031 ps} {41922736 ps}

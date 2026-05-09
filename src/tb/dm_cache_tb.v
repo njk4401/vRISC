@@ -1,7 +1,7 @@
 /*****************************************************************************\
-| File: dm_cache_test.v
+| File: dm_cache_tb.v
 | Description: Testbench for the DM cache module.
-| Written: 7 May 2026
+| Written: 9 May 2026
 \*****************************************************************************/
 `timescale 1ps / 1ps
 
