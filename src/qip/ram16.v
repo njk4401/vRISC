@@ -42,9 +42,9 @@ module ram16 (
 	data,
 	wren,
 	q);
-
-	parameter init_file = "./etc/dm_init.mif";
 	
+	parameter init_file = "./etc/dm_init.mif";
+
 	input	[15:0]  address;
 	input	  clock;
 	input	[15:0]  data;

@@ -40,9 +40,9 @@ module rom16 (
 	address,
 	clock,
 	q);
-
-	parameter init_file = "./etc/pm_init.mif";
 	
+	parameter init_file = "./etc/pm_init.mif";
+
 	input	[15:0]  address;
 	input	  clock;
 	output	[15:0]  q;
