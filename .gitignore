@@ -1,0 +1,3 @@
+*.bak  # Quartus backups
+*.q*   # Quartus files
+*.rpt  # Quartus logs
