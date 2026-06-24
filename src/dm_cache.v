@@ -9,9 +9,9 @@
 
 module dm_cache#(
   parameter DECAY_THRESHOLD = 5'd10,  // Amount of accesses before invalidation
-  parameter INIT_FILE = "./etc/dm_init.mif"  // Main memory initialization file
+  parameter INIT_FILE = "../etc/dm_init.mif"  // Main memory initialization file
 )(
-  input rst,             // Reset
+  input rst,             // Synchronous reset
   input clk,             // Clock
   input wr,              // Write-Enable
   input [15:0] addr,     // Address
@@ -84,14 +84,13 @@ assign ready = cam_hit & done;
 wire [15:0] mm_addr;
 wire [15:0] mm_data;
 
-ram16 MM(
+ram16#(.init_file (INIT_FILE)) MM(
   .address (mm_addr),
   .clock   (clk),
   .wren    (writeback),
   .data    (data),
   .q       (mm_data)
 );
-defparam MM.init_file = INIT_FILE;
 
 assign mm_addr = (state == FSM_PREFETCH) ? {tag, pf_group, mm_word_offset} :
                  (fetching)              ? {tag, group, mm_word_offset}    :

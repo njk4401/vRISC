@@ -8,9 +8,9 @@
 `timescale 1ps / 1ps
 
 module pm_cache#(
-  parameter INIT_FILE = "./etc/pm_init.mif"
+  parameter INIT_FILE = "../etc/pm_init.mif"
 )(
-  input rst,           // Reset
+  input rst,           // Synchronous reset
   input clk,           // Clock
   input  [15:0] addr,  // Address
   output [15:0] data,  // Data at address
@@ -73,12 +73,11 @@ assign ready = cam_hit & done;
 wire [15:0] mm_addr;
 wire [15:0] mm_data;
 
-rom16 MM(
+rom16#(.init_file (INIT_FILE)) MM(
   .address (mm_addr),
   .clock   (clk),
   .q       (mm_data)
 );
-defparam MM.init_file = INIT_FILE;
 
 assign mm_addr = fetching
                ? {tag, group, mm_word_offset}

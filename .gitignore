@@ -1,10 +1,17 @@
 # Quartus files
-*.bak*
 *.q*
 *.rpt
 *.ver
+greybox_tmp/
+
+# Modelsim files
+*_transcript
+wlft*
+*.wlf
+rtl_work/
 
 db/
 greybox_temp/
 incremental_db/
 output_files/
+*.bak*

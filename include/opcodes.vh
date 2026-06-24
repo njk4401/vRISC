@@ -2,7 +2,8 @@
 // OpCode Definitions
 //=====================================================
 
-`define OPCODES
+`ifndef OPCODES_H
+`define OPCODES_H
 
 // Register <-> Memory Transfer
 `define OP_LD   6'b000000  // Load
@@ -50,9 +51,8 @@
 // Extra
 `define OP_CMP  6'b100000  // Compare
 `define OP_CMPC 6'b100001  // Compare with Constant
-`define OP_SPI  6'b100010  // Increment Stack Pointer
-`define OP_SPD  6'b100011  // Decrement Stack Pointer
-`define OP_SPJ  6'b100100  // Jump Stack Pointer
-`define OP_PUSH 6'b100101  // Push to Stack
-`define OP_POP  6'b100110  // Pop from Stack
+`define OP_PUSH 6'b100010  // Push to Stack
+`define OP_POP  6'b100011  // Pop from Stack
+`define OP_LDSP 6'b100100  // Load Stack Pointer
 `define OP_NOP  6'b111111  // No Operation
+`endif

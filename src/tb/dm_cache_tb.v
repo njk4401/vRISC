@@ -8,7 +8,7 @@
 // End the simulation immediately upon encountering an error
 // `define ERR_END_SIM
 
-module dm_cache_test;
+module dm_cache_tb;
 
 /*===========================================================================*\
 | DUT Signals
@@ -43,7 +43,7 @@ assign state_msg = (DUT.state == 2'b01) ? "FETCHING"  :
 | DUT Instance
 \*===========================================================================*/
 dm_cache#(
-  .INIT_FILE ("../../etc/pm_test.mif")
+  .INIT_FILE ("etc/test.mif")
 ) DUT(
   .clk      (clk),
   .rst      (rst),

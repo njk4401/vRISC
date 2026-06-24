@@ -1,0 +1,15 @@
+-- Data Memory Initialization File
+-- Assembled by njk4401_asm on Mon May 11 11:33:56 2026
+
+WIDTH = 16;
+DEPTH = 65536;
+
+ADDRESS_RADIX = HEX;
+DATA_RADIX = BIN;
+
+CONTENT BEGIN
+  -- A : <----VALUE----->;
+  -- Source File: "arith.asm"
+  [0000..0FFF] : 0;
+  [1000..FFFF] : 0;
+END;
